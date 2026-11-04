@@ -26,6 +26,39 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class LinkedListTest {
 
+    @Test
+    void addAtIndexZero(){
+        // Arrange
+        LinkedList<Integer> ll = new LinkedList<>();
+
+        // Act
+        ll.add(0,327);
+
+        // Assert
+        assertEquals(1,ll.size());
+        assertEquals(327, ll.get(0));
+    }
+
+    @Test
+    void addAtNonZeroIndex(){
+        // Arrange
+        LinkedList<Integer> ll = new LinkedList<>();
+        ll.addFirst(7);
+        ll.addFirst(3);
+        ll.addFirst(2);
+
+        // Act
+        ll.add(2,5);
+        ll.add(ll.size(),11);
+
+        // Assert
+        assertEquals(5,ll.size());
+        assertEquals(2, ll.get(0));
+        assertEquals(3, ll.get(1));
+        assertEquals(5, ll.get(2));
+        assertEquals(7, ll.get(3));
+        assertEquals(11, ll.get(4));
+    }
 
     @Test
     void addFirstToEmptyList() {

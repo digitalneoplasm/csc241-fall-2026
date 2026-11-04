@@ -2,8 +2,8 @@ package dataStructures;
 
 public class LinkedList<E> {
 
-    private Node<E> head;
-    private int size;
+    protected Node<E> head;
+    protected int size;
 
     public LinkedList() {
         size = 0;
@@ -13,6 +13,24 @@ public class LinkedList<E> {
         Node<E> newNode = new Node(element, head);
         head = newNode;
         size++;
+    }
+
+    /**
+     * The method adds the specified element to the linked list at
+     * the specified index.
+     * @param index
+     * @param element
+     */
+    public void add(int index, E element) {
+        if(index == 0){
+            addFirst(element);
+        } else {
+            Node<E> nodeBeforeIndex = getNodeAtIndex(index - 1);
+            Node<E> newNode = new Node<>(element, nodeBeforeIndex.next);
+            nodeBeforeIndex.next = newNode;
+            size++;
+        }
+
     }
 
     // Version 1
@@ -93,9 +111,9 @@ public class LinkedList<E> {
     // 2 kinds of nested classes
     // 1) static inner class - can only access static members of the enclosing class.
     // 2) inner class - relies on the state of the 'this' instance of the outer class.
-    private static class Node<E> {
-        private E data;
-        private Node<E> next;
+    protected static class Node<E> {
+        protected E data;
+        protected Node<E> next;
 
         public Node(E data, Node<E> next){
             this.data = data;
