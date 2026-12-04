@@ -62,7 +62,7 @@ public class MergeSort {
     }
 
     // We have to write smergeSort ...
-    private static ArrayList<Integer> smergeSort(ArrayList<Integer> listToSort) {
+    public static ArrayList<Integer> smergeSort(ArrayList<Integer> listToSort) {
         if(listToSort.size() == 1){
             return listToSort;
         }
